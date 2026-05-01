@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+@model List<Textbook>
+
+<h2>Listings</h2>
+
+@foreach (var book in Model)
+{
+    <div>
+        <h4>@book.Title</h4>
+        <p>@book.Price</p>
+
+
+
+        <form asp-controller="Offer" asp-action="Create">
+            <input type="hidden" name="textbookId" value="@book.Id" />
+            <input name="amount" placeholder="Offer" />
+            <button type="submit">Bid</button>
+        </form>
+    </div>
+
+}
